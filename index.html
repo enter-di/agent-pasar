@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Pasar — AI Marketplace Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="noise"></div>
+
+  <!-- INTRO SCREEN -->
+  <div id="intro-screen" class="screen active">
+    <div class="intro-grid">
+      <div class="intro-left">
+        <div class="badge">SIMULATED DEMO</div>
+        <h1 class="intro-title">Agent<br/><span class="accent">Pasar</span></h1>
+        <p class="intro-sub">Your AI agent haggles so you don't have to.<br/>Set your price. Walk away. Let Claude do the work.</p>
+        <div class="intro-stats">
+          <div class="stat"><span class="stat-num">3</span><span class="stat-label">Active Listings</span></div>
+          <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Singlish Capable</span></div>
+          <div class="stat"><span class="stat-num">0</span><span class="stat-label">Lowballs Tolerated</span></div>
+        </div>
+        <button class="btn-primary" id="start-interview-btn">Configure My Agent →</button>
+      </div>
+      <div class="intro-right">
+        <div class="terminal-preview">
+          <div class="terminal-bar">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="terminal-title">agent-pasar / negotiation.log</span>
+          </div>
+          <div class="terminal-body" id="terminal-preview-body">
+            <div class="t-line"><span class="t-time">09:41</span><span class="t-buyer">buyer:</span> Can give discount or not?</div>
+            <div class="t-line"><span class="t-time">09:41</span><span class="t-agent">agent:</span> Eh this one already very good price lah. $75 for mechanical keyboard, brand new switches somemore.</div>
+            <div class="t-line"><span class="t-time">09:42</span><span class="t-buyer">buyer:</span> $60 can?</div>
+            <div class="t-line"><span class="t-time">09:42</span><span class="t-agent">agent:</span> Last price $72, cannot go lower already. Deal or no deal?</div>
+            <div class="t-line"><span class="t-time">09:43</span><span class="t-buyer">buyer:</span> Ok lah deal.</div>
+            <div class="t-line t-deal"><span class="t-time">09:43</span>🤝 DEAL CLOSED — $72</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERVIEW SCREEN -->
+  <div id="interview-screen" class="screen">
+    <div class="interview-wrap">
+      <div class="interview-header">
+        <button class="btn-back" id="back-to-intro">← Back</button>
+        <div class="interview-title-wrap">
+          <h2>Agent Setup</h2>
+          <p>Answer a few questions to configure your AI negotiation agent.</p>
+        </div>
+      </div>
+      <div class="interview-chat" id="interview-chat">
+        <!-- messages injected here -->
+      </div>
+      <div class="interview-input-wrap" id="interview-input-wrap">
+        <input type="text" id="interview-input" placeholder="Type your answer..." autocomplete="off" />
+        <button id="interview-send-btn">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARKETPLACE SCREEN -->
+  <div id="marketplace-screen" class="screen">
+    <div class="market-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="logo-mark">AP</div>
+          <div>
+            <div class="sidebar-title">Agent Pasar</div>
+            <div class="sidebar-sub">Your agent is live</div>
+          </div>
+        </div>
+
+        <div class="agent-card">
+          <div class="agent-dot"></div>
+          <div class="agent-info">
+            <div class="agent-name" id="agent-name-display">Your Agent</div>
+            <div class="agent-style" id="agent-style-display">Negotiation style loading...</div>
+          </div>
+        </div>
+
+        <div class="listings-label">LISTINGS</div>
+        <div class="listing-tabs" id="listing-tabs">
+          <!-- tabs injected -->
+        </div>
+
+        <div class="deals-panel">
+          <div class="deals-label">DEALS CLOSED</div>
+          <div id="deals-log">
+            <div class="no-deals">No deals yet...</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main chat area -->
+      <main class="chat-main">
+        <div class="chat-header" id="chat-header">
+          <div class="chat-item-info">
+            <div class="chat-item-name" id="chat-item-name">Select a listing</div>
+            <div class="chat-item-price" id="chat-item-price"></div>
+          </div>
+          <div class="chat-status" id="chat-status"></div>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+          <div class="chat-placeholder">
+            <div class="placeholder-icon">💬</div>
+            <div class="placeholder-text">Select a listing to watch your agent negotiate</div>
+          </div>
+        </div>
+
+        <div class="chat-replay-bar" id="chat-replay-bar" style="display:none;">
+          <button class="btn-replay" id="replay-btn">▶ Replay Negotiation</button>
+          <div class="replay-speed">
+            <span>Speed:</span>
+            <button class="speed-btn active" data-speed="1">1x</button>
+            <button class="speed-btn" data-speed="2">2x</button>
+            <button class="speed-btn" data-speed="3">3x</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
